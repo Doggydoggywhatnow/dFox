@@ -5,6 +5,7 @@
 DIRS += [
     "aboutcfg",
     "blocker",
+    "dfox",
     "extensions",
     "feeds",
     "icloudpasswords",

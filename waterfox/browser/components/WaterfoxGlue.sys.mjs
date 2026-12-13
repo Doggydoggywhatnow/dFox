@@ -5,6 +5,7 @@
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
+  DFox: "resource:///modules/DFox.sys.mjs",
   ICloudPasswordsIntegration:
     "resource:///modules/ICloudPasswordsIntegration.sys.mjs",
   LiveBookmarksUI: "resource:///modules/LiveBookmarksUI.sys.mjs",
@@ -131,6 +132,7 @@ export const WaterfoxGlue = {
     lazy.TabFeatures.init();
     lazy.TabGrouping.init();
     lazy.UICustomizations.init();
+    lazy.DFox.init();
     Services.obs.addObserver(this, "browser-delayed-startup-finished");
   },
 

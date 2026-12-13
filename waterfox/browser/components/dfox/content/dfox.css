@@ -1,0 +1,433 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+:root[dfox] {
+  --dfox-bg: #f8f9fc;
+  --dfox-surface: #ffffff;
+  --dfox-text: #1b1c20;
+  --dfox-muted: #5c5f67;
+  --dfox-line: #d9dbe1;
+  --dfox-accent: #2d5f8f;
+  --dfox-accent-text: #ffffff;
+  --dfox-danger: #b3261e;
+  --dfox-logo-bg: #f4f5f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[dfox] {
+    --dfox-bg: #111318;
+    --dfox-surface: #1d2026;
+    --dfox-text: #e3e4e9;
+    --dfox-muted: #a5a8b1;
+    --dfox-line: #33363d;
+    --dfox-accent: #9ccbff;
+    --dfox-accent-text: #00325a;
+    --dfox-danger: #ffb4ab;
+  }
+}
+
+/* The regular browser interface is hidden, not removed: Waterfox's own code
+   keeps working underneath. */
+:root[dfox] #navigator-toolbox,
+:root[dfox] #toolbar-menubar,
+:root[dfox] #TabsToolbar,
+:root[dfox] #nav-bar,
+:root[dfox] #PersonalToolbar,
+:root[dfox] #sidebar-container,
+:root[dfox] #sidebar-main,
+:root[dfox] #vertical-tabs,
+:root[dfox] #sidebar-launcher-splitter,
+:root[dfox] #sidebar-box,
+:root[dfox] #sidebar-splitter,
+:root[dfox] #ai-window-splitter,
+:root[dfox] #ai-window-box,
+:root[dfox] #status-bar,
+:root[dfox] #status-dummybar,
+:root[dfox] #customization-container,
+:root[dfox] #fullscr-toggler {
+  display: none !important;
+}
+
+:root[dfox] #browser[dfox-hidden] {
+  display: none !important;
+}
+
+/* Page context menu: no web search, bookmarks, new tabs or windows, sending
+   to devices or page source. */
+:root[dfox] :is(
+  #context-searchselect,
+  #context-searchselect-private,
+  #context-keywordfield,
+  #context-openlinkintab,
+  #context-openlinkinusercontext-menu,
+  #context-openlink,
+  #context-openlinkprivate,
+  #context-bookmarklink,
+  #context-bookmarkpage,
+  #context-savelinktopocket,
+  #context-sendlinktodevice,
+  #context-sendpagetodevice,
+  #context-viewsource,
+  #context-viewinfo,
+  #context-ask-chat,
+  #context-sep-open
+) {
+  display: none !important;
+}
+
+#dfox-bar,
+#dfox-home {
+  font: menu;
+  font-size: 14px;
+  color: var(--dfox-text);
+  background: var(--dfox-bg);
+}
+
+#dfox-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--dfox-line);
+  position: relative;
+}
+
+#dfox-bar[hidden],
+#dfox-home[hidden],
+#dfox-bar [hidden],
+#dfox-home [hidden] {
+  display: none !important;
+}
+
+.dfox-icon-button,
+.dfox-text-button,
+#dfox-home button {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dfox-icon-button {
+  min-width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+
+.dfox-text-button {
+  padding: 6px 10px;
+  color: var(--dfox-accent);
+}
+
+:is(.dfox-icon-button, .dfox-text-button, #dfox-home button):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--dfox-text) 8%, transparent);
+}
+
+:is(.dfox-icon-button, .dfox-text-button, #dfox-home button):focus-visible {
+  outline: 2px solid var(--dfox-accent);
+  outline-offset: 1px;
+}
+
+.dfox-icon-button:disabled,
+#dfox-home button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dfox-bar-logo,
+.dfox-tile-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+  color: white;
+  font-weight: 600;
+}
+
+.dfox-bar-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+:is(.dfox-bar-logo, .dfox-tile-logo).dfox-has-icon {
+  background: var(--dfox-logo-bg);
+}
+
+.dfox-bar-logo > img {
+  width: 20px;
+  height: 20px;
+}
+
+.dfox-bar-titles {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.dfox-bar-title {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfox-bar-subtitle {
+  font-size: 12px;
+  color: var(--dfox-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfox-notice {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: min(520px, 90vw);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--dfox-text);
+  color: var(--dfox-bg);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+}
+
+/* Home screen. */
+
+#dfox-home {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+.dfox-home-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 12px 0 24px;
+}
+
+.dfox-home-title {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dfox-menu {
+  position: absolute;
+  top: 52px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--dfox-surface);
+  border: 1px solid var(--dfox-line);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+
+.dfox-menu > button {
+  text-align: start;
+  padding: 10px 14px;
+}
+
+.dfox-home-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 24px;
+}
+
+.dfox-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 120px);
+  gap: 24px 16px;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .dfox-grid {
+    grid-template-columns: repeat(3, 112px);
+  }
+}
+
+#dfox-home .dfox-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  border-radius: 16px;
+}
+
+.dfox-tile-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  font-size: 38px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+.dfox-tile-logo > img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.dfox-tile-logo.dfox-add {
+  color: var(--dfox-accent);
+  background: var(--dfox-surface);
+  border: 1.5px solid var(--dfox-line);
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.dfox-tile-name {
+  max-width: 112px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dfox-hint {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--dfox-muted);
+}
+
+/* Dialogs. */
+
+.dfox-dialog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.dfox-dialog {
+  width: min(440px, 90vw);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--dfox-surface);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dfox-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.dfox-dialog h3 {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.dfox-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--dfox-muted);
+}
+
+.dfox-dialog input {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--dfox-line);
+  background: var(--dfox-bg);
+  color: var(--dfox-text);
+}
+
+.dfox-dialog input:focus-visible {
+  outline: 2px solid var(--dfox-accent);
+  outline-offset: 0;
+}
+
+.dfox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dfox-row > input,
+.dfox-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+#dfox-home .dfox-dialog button {
+  padding: 6px 12px;
+  color: var(--dfox-accent);
+}
+
+#dfox-home .dfox-dialog button.dfox-primary {
+  background: var(--dfox-accent);
+  color: var(--dfox-accent-text);
+}
+
+#dfox-home .dfox-dialog button.dfox-danger {
+  color: var(--dfox-danger);
+}
+
+.dfox-dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dfox-dialog-buttons > .dfox-left {
+  margin-inline-end: auto;
+}
+
+.dfox-help {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dfox-muted);
+}
+
+.dfox-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--dfox-danger);
+}
+
+.dfox-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#dfox-home .dfox-chip {
+  border: 1px solid var(--dfox-line);
+  border-radius: 16px;
+  padding: 4px 10px;
+}
