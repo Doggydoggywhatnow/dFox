@@ -198,6 +198,7 @@ export const DFox = {
 
   _save(list) {
     Services.prefs.setStringPref(SITES_PREF, JSON.stringify(list));
+    Services.prefs.savePrefFile(null);
   },
 
   _sameSite(a, b) {
@@ -351,6 +352,7 @@ class DFoxWindow {
     this.isPopup = !win.toolbar.visible;
     this.homeVisible = false;
     this.anchors = new WeakMap();
+    this.openedByPage = new WeakSet();
 
     win.windowUtils.loadSheetUsingURIString(
       STYLESHEET,
@@ -514,7 +516,8 @@ class DFoxWindow {
 
     this._fillLogo(this.logo, site ?? { name: title, url }, 24);
     this.backButton.disabled = !this.gBrowser.canGoBack;
-    this.closePageButton.hidden = this.gBrowser.tabs.length < 2;
+    this.closePageButton.hidden =
+      !this.openedByPage.has(this.gBrowser.selectedTab) || this.gBrowser.tabs.length < 2;
   }
 
   _fillLogo(box, site, size) {
@@ -882,6 +885,9 @@ class DFoxWindow {
         if (anchor) {
           this.anchors.set(browser, anchor);
           DFox.setTabDomains(browser.browserId, DFox.tabDomains(opener.browserId));
+        }
+        if (opener) {
+          this.openedByPage.add(event.target);
         }
         this.win.setTimeout(() => {
           if (event.target.isConnected) {

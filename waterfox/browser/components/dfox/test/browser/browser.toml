@@ -1,0 +1,5 @@
+[DEFAULT]
+tags = "waterfox_dfox"
+support-files = ["file_dfox_links.html"]
+
+["browser_dfox.js"]

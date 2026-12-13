@@ -49,6 +49,24 @@
   display: none !important;
 }
 
+:root[dfox] #tabbrowser-tabpanels .browserContainer {
+  border: none !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+:root[dfox] #browser,
+:root[dfox] #tabbrowser-tabpanels,
+:root[dfox] #tabbrowser-tabbox {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 :root[dfox] #browser[dfox-hidden] {
   display: none !important;
 }
@@ -254,15 +272,20 @@
 }
 
 .dfox-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 120px);
-  gap: 24px 16px;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 24px 16px;
+  max-width: calc(5 * 120px + 4 * 16px);
+}
+
+.dfox-grid > .dfox-tile {
+  width: 120px;
 }
 
 @media (max-width: 720px) {
   .dfox-grid {
-    grid-template-columns: repeat(3, 112px);
+    max-width: calc(3 * 120px + 2 * 16px);
   }
 }
 
